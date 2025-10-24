@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import (CarListAPIView, 
+from apps.cars.views.car_create import (CarListAPIView, 
                     CarRentCreateAPIView, 
                     LogoutAPIView, 
                     RegisterAPIView, 
@@ -12,7 +12,7 @@ app_name = 'cars'
 
 urlpatterns = [
     path('register/', RegisterAPIView.as_view(), name='register'),
-    path('cars/', CarListAPIView.as_view(), name='car-list'),
+    path('', CarListAPIView.as_view(), name='car-list'),
     path('cars/<int:pk>/', CarRetrieveAPIView.as_view(), name='car-detail'),
     path('cars/<int:pk>/rent/', CarRentCreateAPIView.as_view(), name='car-rent'),
     path('profile/', ProfileRetrieveAPIView.as_view(), name='profile'),
